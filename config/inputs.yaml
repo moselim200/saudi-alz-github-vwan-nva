@@ -1,0 +1,74 @@
+---
+# CUSTOMER INPUT: Replace every <...> customer placeholder before starting.
+# Keep both token placeholders below; supply credentials through environment variables.
+# This is the tested reduced Saudi Virtual WAN profile, not a production ALZ baseline.
+
+# PROFILE EXCEPTION: The ENTIRE bootstrap is in UAE North, including state,
+# registry, runners, networking and pipeline identities. Obtain customer approval.
+# Workload resources remain in Saudi Arabia East in platform-landing-zone.tfvars.
+bootstrap_location: "uaenorth"
+
+# CUSTOMER INPUT: Existing parent management-group ID; use the tenant GUID for Tenant Root.
+root_parent_management_group_id: "<parent-management-group-id>"
+
+# CUSTOMER INPUT: Four distinct subscriptions in the customer's target tenant.
+# Do not reuse subscriptions that belong to another active landing-zone deployment.
+subscription_ids:
+  management: "<management-subscription-id>"
+  identity: "<identity-subscription-id>"
+  connectivity: "<connectivity-subscription-id>"
+  security: "<security-subscription-id>"
+
+# CUSTOMER INPUT: Bootstrap subscription; it may be the management subscription.
+bootstrap_subscription_id: "<bootstrap-subscription-id>"
+
+# CUSTOMER INPUT: Approved naming; these also determine the default GitHub repository names.
+# They do not rename platform resources or management-group IDs in the other files.
+service_name: "<customer-service-name>"
+environment_name: "<customer-environment-name>"
+# CUSTOMER INPUT: A collision-free Azure resource postfix. This does not rename GitHub repositories.
+postfix_number: 1
+
+# PROFILE: Native self-hosted ACI runners, private state/ACR endpoints and outbound NAT.
+# Private networking does not isolate a runner from untrusted workflow code.
+use_self_hosted_runners: true
+use_private_networking: true
+allow_storage_access_from_my_ip: false
+
+# CUSTOMER INPUT: Example private ranges only; replace/review against customer IPAM,
+# on-premises, spokes, existing VNets and the separate Saudi hub/sidecar allocations.
+virtual_network_address_space: "10.250.0.0/24"
+virtual_network_subnet_address_prefix_container_instances: "10.250.0.0/26"
+virtual_network_subnet_address_prefix_private_endpoints: "10.250.0.64/26"
+
+# CUSTOMER INPUT: Never save PAT values here. Keep these literal placeholders.
+# Set TF_VAR_github_personal_access_token and
+# TF_VAR_github_runners_personal_access_token in the current PowerShell process.
+github_personal_access_token: "<github_personal_access_token>"
+github_runners_personal_access_token: "<github_runners_personal_access_token>"
+
+# CUSTOMER INPUT: Customer GitHub organization, permissions and repository-name availability.
+# This bootstrap selects PUBLIC repositories for a GitHub Free organization.
+# Review outside-contributor workflow approval policy before exposing privileged runners.
+github_organization_name: "<github-organization>"
+# CUSTOMER INPUT: Set only for the corresponding GitHub Enterprise offering.
+# github_organization_domain_name: "<enterprise-name>.ghe.com"
+
+# CUSTOMER INPUT: Authorized GitHub usernames for apply reviewers.
+# Empty preserves the tested lab setting: it does NOT enforce human CD approval.
+# Set the customer's required approval controls before bootstrap.
+apply_approvers: []
+
+# PROFILE PINS: Change only after compatibility and end-to-end revalidation.
+iac_type: "terraform"
+bootstrap_module_name: "alz_github"
+starter_module_name: "platform_landing_zone"
+starter_module_version: "v17.7.0"
+terraform_version: "1.14.9"
+
+# PACKAGE WIRING: Start-CustomerBootstrap.ps1 supplies the absolute sources/overlays
+# paths and the standard output folder from its own location.
+# Do not add bootstrap_module_override_folder_path, starter_additional_files or
+# output_folder_path here: ALZ 7.1.5 file values take precedence over CLI parameters.
+# Do not resume through the bare interactive wizard: its input saver can corrupt
+# Windows-path quoting and duplicate block-list entries.

@@ -1,0 +1,60 @@
+{
+  "profile": "Reduced Saudi Arabia East Virtual WAN with UAE North private bootstrap",
+  "prepared_date": "2026-11-18",
+  "documentation_revision": 5,
+  "updated_date": "2026-11-19",
+  "customer_word_guide": "docs/CUSTOMER-GUIDE-VWAN-NVA-READY.docx",
+  "alz_online_latest_version_lookup": "skipped using the official narrow switch; exact local import and other requirements checks retained",
+  "launcher_revision_5_validation": "3 stubbed cases passed: required-input rejection, offline isolation and exact vWAN forwarding with the narrow switch; no Azure/GitHub operation performed",
+  "terraform_prerequisite": "Verified local Terraform 1.14.9 is required before the custom launcher's pre-bootstrap checks; README includes official Windows x64 download, SHA256 and path-selection steps.",
+  "alz_powershell": "7.1.5",
+  "terraform_cli": "1.14.9",
+  "starter": "v17.7.0",
+  "bootstrap_source": {
+    "repository": "https://github.com/Azure/accelerator-bootstrap-modules",
+    "commit": "7887040f5e865ba134b4108aeac7b83a397a0d5c",
+    "local_changes": [
+      "alz/github/actions/terraform/templates/workflows/ci-template.yaml",
+      "alz/github/actions/terraform/templates/workflows/cd-template.yaml"
+    ]
+  },
+  "virtual_wan_root": {
+    "version": "0.18.0",
+    "commit": "116594239389f448c8db52b225566ef9e7ca68b5"
+  },
+  "private_dns_root": {
+    "version": "0.23.2",
+    "commit": "4d2214f162806d48ea9a157de4b904f879fc61d4"
+  },
+  "alz_library": "platform/alz@2026.11.0",
+  "validation": {
+    "customer_reported_github_scenario": "verified by package owner on 2026-11-22",
+    "independent_run_or_production_security_evidence": "not supplied with publication",
+    "production_readiness": "not established"
+  },
+  "excluded": [
+    "lab identity, organization and absolute-path values",
+    "credentials",
+    "output",
+    "Terraform state and state archives",
+    "saved plans",
+    "runtime tfvars",
+    "Git history",
+    "logs and transcripts",
+    "executable binaries and dependency caches"
+  ],
+  "publication": {
+    "date": "2026-11-22",
+    "status": "Customer-reported verified",
+    "verification_basis": "package-owner statement",
+    "file_change_register": "docs/FILE-CHANGES.md",
+    "runtime_configuration": "unchanged from source archive",
+    "inactive_candidate_files_omitted": [
+      "config/scenarios/README.md",
+      "config/scenarios/hub-spoke-firewall-premium/platform-landing-zone.tfvars",
+      "config/scenarios/hub-spoke-nva/platform-landing-zone.tfvars",
+      "config/scenarios/vwan-nva/platform-landing-zone.tfvars",
+      "docs/NETWORK-TOPOLOGY-SCENARIOS.md"
+    ]
+  }
+}
