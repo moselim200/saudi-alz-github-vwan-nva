@@ -1,0 +1,26 @@
+{
+  "revision": "region-portability-1",
+  "modified": [
+    "config/inputs.yaml",
+    "config/platform-landing-zone.tfvars",
+    "docs/CHANGE-SUMMARY.md",
+    "docs/CUSTOMER-CHECKLIST.md",
+    "docs/CUSTOMER-GUIDE-VWAN-NVA-READY.docx",
+    "docs/FILE-CHANGES.md",
+    "docs/PUBLICATION-STATUS.md",
+    "docs/VALIDATION.md",
+    "overlays/tests/saudi_dns_configuration.tftest.hcl",
+    "PACKAGE-MANIFEST.json",
+    "README.md",
+    "Start-CustomerBootstrap.ps1"
+  ],
+  "added": [
+    "checks/main.tf",
+    "checks/region-selection.tf",
+    "docs/REGION-SELECTION.md",
+    "overlays/tests/policy_identity_selection.tftest.hcl",
+    "REGION-VALIDATION.json",
+    "tests/Test-RegionSelection.ps1"
+  ],
+  "removed": []
+}

@@ -3,9 +3,9 @@
 # Keep both token placeholders below; supply credentials through environment variables.
 # This is the tested reduced Saudi Virtual WAN profile, not a production ALZ baseline.
 
-# PROFILE EXCEPTION: The ENTIRE bootstrap is in UAE North, including state,
-# registry, runners, networking and pipeline identities. Obtain customer approval.
-# Workload resources remain in Saudi Arabia East in platform-landing-zone.tfvars.
+# CUSTOMER INPUT: Choose the bootstrap region for state, registry, runners,
+# networking and pipeline identities; uaenorth is an editable default.
+# Policy identity location is independent in platform-landing-zone.tfvars; workloads stay Saudi.
 bootstrap_location: "uaenorth"
 
 # CUSTOMER INPUT: Existing parent management-group ID; use the tenant GUID for Tenant Root.
