@@ -1,3 +1,5 @@
+Complete [GitHub platform prerequisites](GITHUB-PREREQUISITES.md) before bootstrap. Keep the existing Git/tool, Azure and regional checks.
+
 Before bootstrap, [install Git and verify it is on PATH](GIT-PREREQUISITE.md) in the same PowerShell session used for deployment. Downloading this package as a ZIP does not remove this prerequisite.
 
 > **Region-portability revision:** Bootstrap and policy identity regions are now

@@ -79,5 +79,14 @@
     "scope": "Git installation, PATH, verification, network and troubleshooting instructions",
     "runtime_changes": false,
     "publication_date": "2026-12-08"
+  },
+  "platform_prerequisites_documentation_revision": {
+    "date": "2026-12-13",
+    "platform": "GitHub",
+    "status": "Published in place on the existing public repository main branch",
+    "runtime_changes": false,
+    "guide": "docs/GITHUB-PREREQUISITES.md",
+    "formatting_revision": "r2: bold configuration, permission tables, labeled hyperlinks and heading pagination",
+    "publication_date": "2026-12-13"
   }
 }

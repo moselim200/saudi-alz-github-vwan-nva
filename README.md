@@ -1,3 +1,11 @@
+## Where to run the commands
+
+Execution location: Run the full Terraform installation block in the same PowerShell 7 session. The first-installation block can run from any folder because it uses %LOCALAPPDATA% and the temporary directory, not the package path. If opening a new terminal, restore $tf with: $tf = Join-Path $env:LOCALAPPDATA 'Programs\Terraform\1.14.9\terraform.exe'. Before running .\Start-CustomerBootstrap.ps1, change to the extracted package root containing that script (not config, docs or output), and pass the verified executable through -TerraformPath.
+
+## GitHub platform prerequisites
+
+Before bootstrap, complete [GitHub prerequisites](docs/GITHUB-PREREQUISITES.md), including platform access, two PATs, self-hosted execution, federation and approval controls. This supplements the existing Git/tool instructions; it does not replace them. Published in place on this repository's main branch on 13 December 2026.
+
 ## Download and choose regions
 
 Use **Code → Download ZIP** on this repository, extract the archive, and work from its extracted root. The ZIP is the complete package; no release, alternate repository or additional package download is required.
